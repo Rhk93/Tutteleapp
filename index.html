@@ -164,7 +164,7 @@ body.aSinistra main .griglia{grid-template-columns:repeat(auto-fill,calc(var(--l
 .rigaLink .copia.ok{background:#2ed15f}
 .rigaLink a{background:#e3e8f0;color:#1d1d24}
 .zoom button{display:flex;align-items:center;justify-content:center}
-#barraOrdina{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));z-index:40;
+#barraOrdina{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));z-index:45;
   background:#fff;color:#2b1a3a;border-radius:30px;padding:8px 8px 8px 18px;gap:12px;align-items:center;
   font-family:var(--font);font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.45);white-space:nowrap}
 #barraOrdina button{border:none;border-radius:22px;padding:10px 16px;background:#2ed15f;color:#fff;font-weight:700}
@@ -356,6 +356,34 @@ footer{text-align:center;opacity:.7;font-size:.95rem;padding:14px 0 26px;letter-
 #avviso{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(120px);
   background:#222;color:#fff;padding:10px 18px;border-radius:20px;z-index:99;transition:.3s;white-space:nowrap;pointer-events:none;font-family:var(--font);font-size:.9rem}
 #avviso.vedi{transform:translateX(-50%) translateY(0)}
+
+/* ---- Cartelle stile Apple ---- */
+.cart .miniCart{width:var(--larg);height:var(--larg);box-sizing:border-box;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:min-content;gap:5%;padding:9%;border-radius:24%;background:rgba(255,255,255,.26);border:2px solid rgba(255,255,255,.55);box-shadow:0 8px 18px rgba(0,0,0,.35);transition:transform .25s}
+.cart .miniCart .tile{width:100%;height:auto;aspect-ratio:1;border:none !important;border-radius:26%;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.cart .miniCart .tile:after{display:none}
+.cart .miniCart .tile svg{width:78%;height:78%;filter:none}
+.cart .miniCart .tile .emo{font-size:calc(var(--larg) * .13)}
+main .griglia .cart:active .miniCart{transform:scale(.94)}
+#cartellaAperta{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;flex-direction:column;background:rgba(8,14,40,.82);padding:20px}
+#cartellaAperta.aperta{display:flex;animation:cartSfondo .22s ease}
+#cartellaAperta .cartTit{font-size:calc(1.9rem * var(--scA,1));font-weight:800;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.6);margin-bottom:16px;display:flex;align-items:center;gap:10px}
+#cartellaAperta .cartTit svg{width:1.2em;height:1.2em}
+#cartellaAperta .cartBox{width:min(94vw,calc((var(--larg) + 34px) * 4 + 40px));max-height:78vh;overflow:auto;border-radius:38px;padding:26px 16px;background:rgba(60,80,140,.92);border:1.5px solid rgba(255,255,255,.4);box-shadow:0 20px 50px rgba(0,0,0,.5);animation:cartApri .28s cubic-bezier(.34,1.4,.64,1)}
+#cartellaAperta .griglia{justify-content:center !important}
+#cartellaAperta.fuori .cartBox{opacity:.45;transform:scale(.96);transition:.15s}
+.cart.bersaglio .miniCart{transform:scale(1.18);box-shadow:0 0 0 4px #ffd23f,0 10px 24px rgba(0,0,0,.5)}
+#menuOrg{position:fixed;inset:0;z-index:80;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.45)}
+#menuOrg.aperto{display:flex}
+#menuOrg .mBox{width:min(96vw,460px);margin:10px;margin-bottom:calc(10px + env(safe-area-inset-bottom));border-radius:22px;background:#1f2a4d;color:#fff;padding:14px;box-shadow:0 20px 50px rgba(0,0,0,.5);max-height:80vh;overflow:auto;animation:cartApri .22s ease}
+#menuOrg .mTit{font-weight:800;font-size:calc(1.15rem * var(--scA,1));text-align:center;margin:2px 0 10px}
+#menuOrg .mVoce,#menuOrg .mAnnulla{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:none;border-radius:14px;padding:13px 14px;margin-top:6px;background:rgba(255,255,255,.1);color:#fff;font:600 calc(1rem * var(--scA,1)) var(--font)}
+#menuOrg .mVoce.rosso{color:#ff8a80}
+#menuOrg .mAnnulla{justify-content:center;background:rgba(255,255,255,.22);margin-top:12px;font-weight:800}
+#menuOrg .mEm{width:1.5em;text-align:center}#menuOrg .mEm svg{width:1.2em;height:1.2em}
+header{min-height:0 !important;padding-bottom:6px !important}
+body.cartOn .comandi,body.cartOn #piede{visibility:hidden}
+@keyframes cartApri{from{transform:scale(.55);opacity:0}to{transform:none;opacity:1}}
+@keyframes cartSfondo{from{background:rgba(0,0,0,0)}}
 </style>
 </head>
 <body>
@@ -366,13 +394,15 @@ footer{text-align:center;opacity:.7;font-size:.95rem;padding:14px 0 26px;letter-
   <h1><span id="titolo"></span><span id="nomeTit"></span></h1>
   <div class="fregio"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><ellipse cx="25" cy="47" rx="8" ry="6" transform="rotate(-22 25 47)" fill="currentColor" stroke="none"/><path d="M32 45 V9 Q38 20 48 22" stroke-width="4"/></svg></div>
   <p id="sottotitolo"></p>
-  <div id="barraOrdina"><span>Trascina le app per spostarle</span><button id="fineOrdina">Fatto ✓</button></div>
+  <div id="barraOrdina"><span>Trascina per spostare · tocca un'app per le cartelle</span><button id="fineOrdina">Fatto ✓</button></div>
 </header>
 
 <main>
   <div class="linkTop"><button id="zLink" aria-label="Brani di Natale">🎄 Brani di Natale</button></div>
   <div class="sezioni" id="griglia"></div>
+  <div id="cartellaAperta"><div class="cartTit"></div><div class="cartBox"><div class="griglia"></div></div></div>
 </main>
+<div id="menuOrg"><div class="mBox"><div class="mTit"></div><div class="mVoci"></div><button class="mAnnulla">Annulla</button></div></div>
 <div class="comandi">
   <div class="zoom"><button id="zMeno" aria-label="Icone più piccole">−</button><button id="zPiu" aria-label="Icone più grandi">+</button><button id="zAllinea" aria-label="App al centro o a sinistra" title="App al centro o a sinistra"></button><button id="zOrdina" aria-label="Riordina le app" title="Riordina le app"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4"/></svg></button><button class="btnImpost" id="apriImpost" aria-label="Personalizza"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
 </div>
@@ -727,32 +757,107 @@ const SEZIONI=[
   {nome:'Suonare', em:'<svg viewBox="0 0 24 24"><g transform="rotate(35 12 12)"><rect x="10.9" y="1" width="2.2" height="11" rx=".6" fill="#6b3d1f"/><rect x="10.2" y=".2" width="3.6" height="3.4" rx=".8" fill="#4a2a14"/><path d="M12 9.5c-2.6 0-3.6 1.6-3.1 3.2.3 1-1.8 1.8-1.8 4.4 0 2.8 2.3 4.6 4.9 4.6s4.9-1.8 4.9-4.6c0-2.6-2.1-3.4-1.8-4.4.5-1.6-.5-3.2-3.1-3.2z" fill="#f2c27a" stroke="#8a5424" stroke-width=".8"/><circle cx="12" cy="14.6" r="1.5" fill="#3a220f"/><rect x="10.3" y="18.3" width="3.4" height=".9" rx=".3" fill="#4a2a14"/></g></svg>', ids:['leggo','suonare']},
   {nome:'Registrare', em:'🎙️', ids:['trascrittore']},
   {nome:'Giochi', em:'🎮', ids:['caccia','battuta']},
-  {nome:'Cartelle', em:'📁', ids:['brani']}
+  {nome:'Archivio', em:'🗂️', ids:['brani']}
 ];
-function disegnaHome(){
-  const g = $('griglia'); g.innerHTML = '';
-  const vis = cfg.app.filter(a=>a.visibile);
-  if(!vis.length){ g.innerHTML = '<div class="vuoto">Nessuna app visibile. Premi ⚙️ per aggiungerne.</div>'; return; }
-  const noti = SEZIONI.flatMap(s=>s.ids);
-  const gruppi = SEZIONI.map(s=>({nome:s.nome, em:s.em, app:vis.filter(a=>s.ids.includes(a.id))}));
-  gruppi.push({nome:'Altre app', em:'⭐', app:vis.filter(a=>!noti.includes(a.id))});
-  gruppi.filter(s=>s.app.length).forEach(s=>{
-    const sez=document.createElement('section'); sez.className='sezione';
-    sez.innerHTML=`<h2 class="titSez"><span>${s.em}</span>${esc(s.nome)}</h2>`;
-    const gr=document.createElement('div'); gr.className='griglia'; sez.appendChild(gr); g.appendChild(sez);
-    s.app.forEach(a=>{
-    const b = document.createElement('button');
-    b.className = 'app'; b.style.setProperty('--colApp', a.colore);
-    b.innerHTML = `<span class="iconaHome">${tile(a.icona,a.colore,'allegra')}</span><span class="nomeHome">${esc(a.nome)}</span>`;
-    b.setAttribute('aria-label', a.nome);
-    b.dataset.id = a.id;
-    b.onclick = () => { if(document.body.classList.contains('ordina') || b._premuto) return; b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); setTimeout(()=>{ b.classList.remove('pop'); apriApp(a); }, 260); };
-    attivaTrascina(b);
-    b.addEventListener('pointerenter', e=>{ if(e.pointerType==='mouse' && !document.body.classList.contains('ordina')) suonaClick(); });
-    gr.appendChild(b);
-    });
+let cartAperta=null;
+const ORD=()=>document.body.classList.contains('ordina');
+/* Disposizione della home: cartelle {t:'c',nome,em,ids} e app sciolte {t:'a',id} */
+const FUORI=['metronomo','accordatore','leggo'];
+function homeBase(){ return [...FUORI.map(id=>({t:'a',id})), ...SEZIONI.map(s=>({t:'c',nome:s.nome,em:s.em,ids:s.ids.filter(id=>!FUORI.includes(id))}))]; }
+function sistemaHome(){
+  if(!Array.isArray(cfg.home)) cfg.home=homeBase();
+  cfg.home.forEach(it=>{ if(it.t==='c'&&it.nome==='Cartelle'){ it.nome='Archivio'; it.em='🗂️'; } });
+  const esiste=new Set(cfg.app.map(a=>a.id)), visto=new Set();
+  cfg.home=cfg.home.filter(it=>{
+    if(it.t==='a'){ if(!esiste.has(it.id)||visto.has(it.id)) return false; visto.add(it.id); return true; }
+    it.ids=it.ids.filter(id=>esiste.has(id)&&!visto.has(id)); it.ids.forEach(id=>visto.add(id)); return it.ids.length>0;
   });
+  const nuove=cfg.app.filter(a=>!visto.has(a.id)).map(a=>a.id);
+  if(nuove.length){
+    let alt=cfg.home.find(it=>it.t==='c'&&it.nome==='Altre app');
+    if(!alt){ alt={t:'c',nome:'Altre app',em:'⭐',ids:[]}; cfg.home.push(alt); }
+    alt.ids.push(...nuove);
+  }
+}
+const appDi=id=>cfg.app.find(a=>a.id===id);
+const visibili=ids=>ids.map(appDi).filter(a=>a&&a.visibile);
+function bottoneApp(a){
+  const b=document.createElement('button');
+  b.className='app'; b.style.setProperty('--colApp', a.colore);
+  b.innerHTML=`<span class="iconaHome">${tile(a.icona,a.colore,'allegra')}</span><span class="nomeHome">${esc(a.nome)}</span>`;
+  b.setAttribute('aria-label', a.nome); b.dataset.id=a.id;
+  b.onclick=()=>{ if(b._premuto||b._mosso) return; if(ORD()){ menuApp(a.id); return; }
+    b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); setTimeout(()=>{ b.classList.remove('pop'); apriApp(a); }, 260); };
+  attivaTrascina(b);
+  b.addEventListener('pointerenter', e=>{ if(e.pointerType==='mouse' && !ORD()) suonaClick(); });
+  return b;
+}
+function riempiCartella(c){
+  const box=$('cartellaAperta'); box.querySelector('.cartTit').innerHTML=`<span>${c.em}</span>${esc(c.nome)}`;
+  const gr=box.querySelector('.griglia'); gr.innerHTML='';
+  visibili(c.ids).forEach(a=>gr.appendChild(bottoneApp(a)));
+}
+function apriCartella(c){ cartAperta=c; riempiCartella(c); $('cartellaAperta').classList.add('aperta'); document.body.classList.add('cartOn'); history.pushState({cart:1},'','#cartella'); }
+function chiudiCartella(daStoria){
+  if(!$('cartellaAperta').classList.contains('aperta')) return;
+  $('cartellaAperta').classList.remove('aperta','fuori'); document.body.classList.remove('cartOn'); cartAperta=null;
+  if(!daStoria && location.hash==='#cartella') history.back();
+}
+function disegnaHome(){
+  sistemaHome();
+  const g=$('griglia'); g.innerHTML='';
+  const gr=document.createElement('div'); gr.className='griglia'; g.appendChild(gr);
+  cfg.home.forEach((it,k)=>{
+    if(it.t==='a'){ const a=appDi(it.id); if(a&&a.visibile) gr.appendChild(bottoneApp(a)); return; }
+    const app=visibili(it.ids); if(!app.length) return;
+    const c=document.createElement('button'); c.className='app cart'; c.dataset.k=k; c.setAttribute('aria-label','Cartella '+it.nome);
+    c.innerHTML=`<span class="miniCart">${app.slice(0,9).map(a=>tile(a.icona,a.colore,'allegra')).join('')}</span><span class="nomeHome">${esc(it.nome)}</span>`;
+    c.onclick=()=>{ if(c._premuto||c._mosso) return; if(ORD()) menuCartella(it); else apriCartella(it); };
+    attivaTrascina(c);
+    c.addEventListener('pointerenter', e=>{ if(e.pointerType==='mouse'&&!ORD()) suonaClick(); });
+    gr.appendChild(c);
+  });
+  if(!gr.children.length) g.innerHTML='<div class="vuoto">Nessuna app visibile. Premi ⚙️ per aggiungerne.</div>';
+  if(cartAperta){ if(cfg.home.includes(cartAperta)&&visibili(cartAperta.ids).length) riempiCartella(cartAperta); else chiudiCartella(false); }
   aggiornaScale();
+}
+/* ---- Spostare app tra cartelle e home ---- */
+function togliDaOvunque(id){
+  cfg.home=cfg.home.filter(it=>it.t!=='a'||it.id!==id);
+  cfg.home.forEach(it=>{ if(it.t==='c') it.ids=it.ids.filter(x=>x!==id); });
+}
+function vuoteVia(){ cfg.home=cfg.home.filter(it=>it.t==='a'||it.ids.length); }
+function spostaIn(id, cart){ const pos=posizioneDi(id); togliDaOvunque(id); cart.ids.push(id); vuoteVia(); salva(); disegnaHome(); avviso('Spostata in «'+cart.nome+'»'); }
+function posizioneDi(id){ return cfg.home.findIndex(it=>it.t==='a'?it.id===id:it.ids.includes(id)); }
+function mettiInHome(id){
+  let pos=posizioneDi(id); togliDaOvunque(id);
+  cfg.home.splice(pos<0?cfg.home.length:pos+1,0,{t:'a',id}); vuoteVia(); salva(); disegnaHome(); avviso('Messa nella home');
+}
+function nuovaCartella(id){
+  const nome=(prompt('Nome della nuova cartella:','Nuova cartella')||'').trim(); if(!nome) return;
+  const pos=posizioneDi(id); togliDaOvunque(id);
+  cfg.home.splice(pos<0?cfg.home.length:pos,0,{t:'c',nome,em:'📁',ids:[id]}); vuoteVia(); salva(); disegnaHome(); avviso('Cartella «'+nome+'» creata');
+}
+function mostraMenu(tit, voci){
+  const m=$('menuOrg'); m.querySelector('.mTit').textContent=tit;
+  const box=m.querySelector('.mVoci'); box.innerHTML='';
+  voci.forEach(v=>{ const b=document.createElement('button'); b.className='mVoce'+(v.rosso?' rosso':''); b.innerHTML=v.t; b.onclick=()=>{ m.classList.remove('aperto'); v.f(); }; box.appendChild(b); });
+  m.classList.add('aperto');
+}
+function menuApp(id){
+  const a=appDi(id), qui=posizioneDi(id), it=cfg.home[qui];
+  const voci=cfg.home.filter(c=>c.t==='c'&&c!==it).map(c=>({t:`<span class="mEm">${c.em}</span> Metti in «${esc(c.nome)}»`, f:()=>spostaIn(id,c)}));
+  if(it&&it.t==='c') voci.unshift({t:'<span class="mEm">🏠</span> Togli dalla cartella (mettila nella home)', f:()=>mettiInHome(id)});
+  voci.push({t:'<span class="mEm">➕</span> Nuova cartella con questa app', f:()=>nuovaCartella(id)});
+  mostraMenu(a.nome, voci);
+}
+function menuCartella(c){
+  mostraMenu(c.nome,[
+    {t:'<span class="mEm">📂</span> Apri', f:()=>apriCartella(c)},
+    {t:'<span class="mEm">✏️</span> Rinomina', f:()=>{ const n=(prompt('Nuovo nome:',c.nome)||'').trim(); if(n){ c.nome=n; salva(); disegnaHome(); } }},
+    {t:'<span class="mEm">😀</span> Cambia simbolo', f:()=>{ const n=(prompt('Scrivi un emoji per la cartella:', /^</.test(c.em)?'🎸':c.em)||'').trim(); if(n){ c.em=esc(n.slice(0,4)); salva(); disegnaHome(); } }},
+    {t:'<span class="mEm">🗑️</span> Elimina cartella (le app vanno nella home)', rosso:true, f:()=>{ if(!confirm('Eliminare la cartella «'+c.nome+'»? Le app restano nella home.')) return; const k=cfg.home.indexOf(c); cfg.home.splice(k,1,...c.ids.map(id=>({t:'a',id}))); salva(); disegnaHome(); }}
+  ]);
 }
 
 /* ---------- Link degli spartiti (da I miei Brani) ---------- */
@@ -907,54 +1012,77 @@ $('zLink').onclick = apriLink;
 $('chiudiLink').onclick = ()=>chiudiLink(false);
 $('sfondoLink').onclick = ()=>chiudiLink(false);
 $('apriSpartiti').onclick = ()=>{ const a=cfg.app.find(x=>x.id==='spartiti'); chiudiLink(false); if(a) setTimeout(()=>apriApp(a),150); };
+window.addEventListener('popstate',()=>{ if(cartAperta && location.hash!=='#cartella' && !$('visore').classList.contains('aperto')) chiudiCartella(true); });
+$('menuOrg').onclick=e=>{ if(e.target.id==='menuOrg'||e.target.classList.contains('mAnnulla')) $('menuOrg').classList.remove('aperto'); };
+$('cartellaAperta').onclick=e=>{ if(e.target.id==='cartellaAperta'||e.target.classList.contains('cartTit')) chiudiCartella(false); };
 window.addEventListener('popstate',()=>{ if($('pannelloLink').classList.contains('aperto')) chiudiLink(true); });
 
 /* ---------- Riordino: tieni premuto o tasto ⇅, poi trascina ---------- */
-function entraOrdina(){ document.body.classList.add('ordina'); avviso('Trascina le app nella posizione che vuoi'); }
+function entraOrdina(){ document.body.classList.add('ordina'); avviso('Trascina per spostare · tocca per mettere in una cartella'); }
 function esciOrdina(){ document.body.classList.remove('ordina'); salvaOrdine(); }
 function salvaOrdine(){
-  const ids = [...$('griglia').querySelectorAll('.app')].map(e=>e.dataset.id);
-  const visibili = cfg.app.filter(a=>a.visibile);
-  const perId = Object.fromEntries(cfg.app.map(a=>[a.id,a]));
-  let k = 0;
-  cfg.app = cfg.app.map(a => a.visibile ? perId[ids[k++]] || a : a);
-  salva();
+  if(cartAperta){
+    const ids=[...$('cartellaAperta').querySelectorAll('.app')].map(e=>e.dataset.id);
+    const nascoste=cartAperta.ids.filter(id=>!ids.includes(id));
+    if(ids.length) cartAperta.ids=[...ids,...nascoste];
+  } else {
+    const el=[...$('griglia').querySelectorAll('.griglia > .app')];
+    if(el.length){
+      const usati=el.map(e=>e.dataset.k!=null ? cfg.home[+e.dataset.k] : cfg.home.find(it=>it.t==='a'&&it.id===e.dataset.id)).filter(Boolean);
+      const resto=cfg.home.filter(it=>!usati.includes(it));
+      cfg.home=[...usati,...resto];
+    }
+  }
+  salva(); disegnaHome();
 }
 function attivaTrascina(el){
-  let timer=null, presa=false, x0=0, y0=0;
+  let timer=null, presa=false, x0=0, y0=0, xs=0, ys=0, bers=null, fuori=false;
+  const inCart=()=>!!el.closest('#cartellaAperta');
   el.addEventListener('pointerdown', e=>{
-    x0=e.clientX; y0=e.clientY; el._premuto=false;
-    if(document.body.classList.contains('ordina')){ inizia(e); return; }
+    x0=xs=e.clientX; y0=ys=e.clientY; el._premuto=false; el._mosso=false;
+    if(ORD()){ inizia(e); return; }
     timer = setTimeout(()=>{ el._premuto=true; entraOrdina(); if(navigator.vibrate) try{navigator.vibrate(30)}catch(_){} inizia(e); }, 550);
   });
   el.addEventListener('pointermove', e=>{
     if(timer && Math.hypot(e.clientX-x0,e.clientY-y0)>10){ clearTimeout(timer); timer=null; }
     if(!presa) return;
+    if(Math.hypot(e.clientX-xs,e.clientY-ys)>10) el._mosso=true;
+    if(!el._mosso) return;
     e.preventDefault();
     el.style.transform = `translate(${e.clientX-x0}px,${e.clientY-y0}px) scale(1.06)`;
     el.style.pointerEvents='none';
     const sotto = document.elementFromPoint(e.clientX,e.clientY);
     el.style.pointerEvents='';
+    if(bers){ bers.classList.remove('bersaglio'); bers=null; }
+    // dentro una cartella aperta: trascinando fuori dal riquadro la si toglie
+    if(inCart()){ fuori = !(sotto && sotto.closest && sotto.closest('.cartBox')); $('cartellaAperta').classList.toggle('fuori',fuori); if(fuori) return; }
     const altro = sotto && sotto.closest && sotto.closest('.app');
-    if(altro && altro!==el && altro.parentNode===el.parentNode){
-      const prima = el.getBoundingClientRect();
-      const lista=[...el.parentNode.children];
-      if(lista.indexOf(altro) > lista.indexOf(el)) altro.after(el); else altro.before(el);
-      const dopo = el.getBoundingClientRect();
-      x0 += dopo.left-prima.left; y0 += dopo.top-prima.top;
-      el.style.transform = `translate(${e.clientX-x0}px,${e.clientY-y0}px) scale(1.06)`;
+    if(!altro || altro===el || altro.parentNode!==el.parentNode) return;
+    // app della home sopra una cartella: la mette dentro
+    if(!el.classList.contains('cart') && altro.classList.contains('cart')){
+      const r=altro.getBoundingClientRect(), dx=Math.abs(e.clientX-(r.left+r.width/2)), dy=Math.abs(e.clientY-(r.top+r.width/2));
+      if(dx<r.width*.32 && dy<r.width*.32){ bers=altro; altro.classList.add('bersaglio'); return; }
     }
+    const prima = el.getBoundingClientRect();
+    const lista=[...el.parentNode.children];
+    if(lista.indexOf(altro) > lista.indexOf(el)) altro.after(el); else altro.before(el);
+    const dopo = el.getBoundingClientRect();
+    x0 += dopo.left-prima.left; y0 += dopo.top-prima.top;
+    el.style.transform = `translate(${e.clientX-x0}px,${e.clientY-y0}px) scale(1.06)`;
   });
   const fine = ()=>{
     clearTimeout(timer); timer=null;
-    if(presa){ presa=false; el.classList.remove('presa'); el.style.transform=''; salvaOrdine(); }
-    setTimeout(()=>{ el._premuto=false; }, 50);
+    if(presa){
+      presa=false; el.classList.remove('presa'); el.style.transform='';
+      if(bers){ const c=cfg.home[+bers.dataset.k]; bers.classList.remove('bersaglio'); bers=null; if(c){ spostaIn(el.dataset.id,c); return; } }
+      if(inCart() && fuori){ fuori=false; $('cartellaAperta').classList.remove('fuori'); const id=el.dataset.id; chiudiCartella(false); mettiInHome(id); return; }
+      if(el._mosso) salvaOrdine();
+    }
+    setTimeout(()=>{ el._premuto=false; el._mosso=false; }, 50);
   };
   el.addEventListener('pointerup', fine); el.addEventListener('pointercancel', fine);
   el.addEventListener('contextmenu', e=>e.preventDefault());
-  function inizia(e){ presa=true; el.classList.add('presa'); try{ el.setPointerCapture(e.pointerId); }catch(_){}
-    // con la cattura, elementFromPoint funziona lo stesso
-  }
+  function inizia(e){ presa=true; el.classList.add('presa'); try{ el.setPointerCapture(e.pointerId); }catch(_){} }
 }
 $('zOrdina').onclick = ()=> document.body.classList.contains('ordina') ? esciOrdina() : entraOrdina();
 $('fineOrdina').onclick = esciOrdina;
