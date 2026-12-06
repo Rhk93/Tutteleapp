@@ -762,10 +762,13 @@ const SEZIONI=[
 let cartAperta=null;
 const ORD=()=>document.body.classList.contains('ordina');
 /* Disposizione della home: cartelle {t:'c',nome,em,ids} e app sciolte {t:'a',id} */
-const FUORI=['metronomo','accordatore','leggo'];
+const FUORI=['metronomo','accordatore','leggo','accordi'];
 function homeBase(){ return [...FUORI.map(id=>({t:'a',id})), ...SEZIONI.map(s=>({t:'c',nome:s.nome,em:s.em,ids:s.ids.filter(id=>!FUORI.includes(id))}))]; }
 function sistemaHome(){
   if(!Array.isArray(cfg.home)) cfg.home=homeBase();
+  if(!cfg.v22){ cfg.v22=true;
+    cfg.home=cfg.home.filter(it=>it.t!=='a'||it.id!=='accordi'); cfg.home.forEach(it=>{ if(it.t==='c') it.ids=it.ids.filter(x=>x!=='accordi'); });
+    const k=cfg.home.findIndex(it=>it.t==='a'&&it.id==='leggo'); cfg.home.splice(k<0?0:k+1,0,{t:'a',id:'accordi'}); salva(); }
   cfg.home.forEach(it=>{ if(it.t==='c'&&it.nome==='Cartelle'){ it.nome='Archivio'; it.em='🗂️'; } });
   const esiste=new Set(cfg.app.map(a=>a.id)), visto=new Set();
   cfg.home=cfg.home.filter(it=>{
